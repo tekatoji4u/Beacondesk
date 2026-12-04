@@ -18,7 +18,7 @@ export function render() {
       h('p', { class: 'credit', style: 'margin:-4px 0 8px' }, 'Powered by ', h('b', null, AUTHOR)),
       h('p', { class: 'sub' }, 'Bộ công cụ văn phòng chạy hoàn toàn trong trình duyệt: xử lý PDF, nhận dạng chữ tiếng Việt, soạn và kiểm tra văn bản hành chính theo Nghị định 30/2020/NĐ-CP, tạo PowerPoint, tóm tắt, chuẩn bị bản in A4. Miễn phí, mã nguồn mở.'),
       h('ul', { class: 'feat' },
-        li('shield', 'Tài liệu không rời khỏi máy', 'Mọi xử lý diễn ra trên thiết bị. Không có máy chủ nhận tệp, không quảng cáo, không theo dõi.'),
+        li('shield', 'Tài liệu không rời khỏi máy', 'Mọi xử lý diễn ra trên thiết bị. Không có máy chủ nhận tệp, không theo dõi.'),
         li('wifiOff', 'Chạy khi mất mạng', 'Bản cài đặt (PWA) lưu sẵn toàn bộ chức năng; bản một tệp HTML chặn hẳn mọi kết nối ra ngoài.'),
         li('sparkles', 'AI chỉ khi bạn muốn', 'Trợ lý AI mặc định tắt; khi bật, chỉ gửi nội dung sau khi bạn xác nhận, dùng khoá API của chính bạn.'))),
     h('section', { class: 'card' },

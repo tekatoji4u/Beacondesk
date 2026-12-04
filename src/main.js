@@ -5,6 +5,7 @@ import { pref, setPref } from './core/store.js';
 import { setupPwa } from './core/pwa.js';
 import { feedVisible } from './core/handoff.js';
 import { setupSourceGuard } from './core/guard.js';
+import { promoBar } from './core/promo.js';
 import LOGO from '../public/icons/icon.svg?url';
 
 export const APP = 'BeaconDesk';
@@ -96,7 +97,7 @@ function shell() {
     h('span', null, `${APP} v${VERSION} · ${__SINGLE__ ? 'Bản một tệp (ngoại tuyến)' : 'Ứng dụng web cài được'} · Tài liệu được xử lý ngay trên thiết bị`),
     h('span', { class: 'footer-end' }, h('span', { class: 'credit' }, 'Powered by ', h('b', null, AUTHOR)), h('a', { href: '#/about' }, 'Giới thiệu & góp ý')));
 
-  app.replaceChildren(h('div', { class: 'wrap' }, header, hero, ws, footer), dock);
+  app.replaceChildren(h('div', { class: 'wrap' }, header, promoBar(), hero, ws, footer), dock);
 
   // --- thu gọn / mở rộng sidebar ---
   const isPhone = () => matchMedia('(max-width: 760px)').matches;
