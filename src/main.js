@@ -69,7 +69,7 @@ function shell() {
   const skinBtn = h('button', { type: 'button', class: 'icon-btn skin-btn', title: 'Chuyển kiểu giao diện (Nova / Clay)', 'aria-label': 'Chuyển kiểu giao diện', onclick: () => skin.set(skin.get() === 'clay' ? 'nova' : 'clay') },
     h('span', { html: icon('palette'), style: 'display:contents' }));
   const header = h('header', { class: 'header' },
-    h('a', { class: 'brand', href: '#/home' }, logo, h('div', null, h('strong', null, 'Beacon', h('span', null, 'Desk')), h('small', null, `Bộ công cụ văn phòng · v${VERSION}`))),
+    h('a', { class: 'brand', href: '#/home' }, logo, h('div', null, h('strong', null, 'Beacon', h('span', null, 'Desk')), h('small', null, `Bộ công cụ văn phòng · v${VERSION}`), h('em', { class: 'powered' }, 'Powered by ' + AUTHOR))),
     h('div', { class: 'header-actions' }, installBtn, net, skinBtn, themeBtn));
 
   const hero = h('section', { class: 'hero' }, h('div', { class: 'pill' }), h('h1'), h('p'));
@@ -93,9 +93,11 @@ function shell() {
   // Thanh điều hướng nổi dạng viên thuốc ở cuối màn hình: chỉ hiện ở kiểu Clay.
   const dock = h('nav', { class: 'dock', 'aria-label': 'Điều hướng nhanh' },
     TOOLS.filter((t) => !t.sep).map((t) => h('a', { href: '#/' + t.id, 'data-id': t.id }, h('span', { html: icon(t.icon), style: 'display:contents' }), h('span', null, t.short || t.label))));
+  // Chân trang: © | Giới thiệu | Hotline (bố cục theo mẫu người dùng gửi), cố định ở đáy mọi màn hình.
   const footer = h('footer', { class: 'footer' },
-    h('span', null, `${APP} v${VERSION} · ${__SINGLE__ ? 'Bản một tệp (ngoại tuyến)' : 'Ứng dụng web cài được'} · Tài liệu được xử lý ngay trên thiết bị`),
-    h('span', { class: 'footer-end' }, h('span', { class: 'credit' }, 'Powered by ', h('b', null, AUTHOR)), h('a', { href: '#/about' }, 'Giới thiệu & góp ý')));
+    h('span', null, '© 2026 HD Software'), h('i', { class: 'sep', 'aria-hidden': 'true' }),
+    h('a', { class: 'about', href: '#/about' }, 'Giới thiệu & góp ý'), h('i', { class: 'sep sep-about', 'aria-hidden': 'true' }),
+    h('a', { class: 'hotline', href: 'tel:0907704429' }, h('span', { html: icon('phone'), style: 'display:contents' }), 'Hotline: ', h('b', null, '0907.704.429')));
 
   app.replaceChildren(h('div', { class: 'wrap' }, header, hero, ws, footer), promoBar(), dock);
 

@@ -370,9 +370,25 @@ input[type=range] { width: 100%; accent-color: var(--blue); }
 .feat b { display: block; }
 .feat span { font-size: 13px; color: var(--muted); }
 
-.footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 22px; font-size: 12px; color: var(--muted); }
-.footer a { font-weight: 700; text-decoration: none; }
-.footer-end { display: inline-flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+/* Chân trang cố định ở đáy màn hình; --bd-footer-h để các thanh nổi khác (quảng cáo, dock) đặt ngay phía trên */
+:root { --bd-footer-h: calc(36px + env(safe-area-inset-bottom)); }
+.wrap { padding-bottom: calc(18px + var(--bd-footer-h) + var(--bd-promo-h, 0px)); }
+.footer {
+  position: fixed; z-index: 125; left: 0; right: 0; bottom: 0; height: var(--bd-footer-h); box-sizing: border-box;
+  padding: 0 max(12px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
+  display: flex; justify-content: center; gap: 14px; align-items: center; white-space: nowrap; overflow: hidden;
+  font-size: 13px; color: var(--ink); border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.footer a { color: var(--blue); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer .sep { width: 1px; height: 14px; background: var(--muted); opacity: .6; }
+.footer .hotline { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }
+.footer .hotline svg { width: 15px; height: 15px; color: var(--blue); flex: none; }
+.footer .hotline b { color: var(--blue); }
+/* Dòng "Powered by" mảnh dưới tên app, màu xanh → đỏ theo logo (Clay tự đổi sang tím → hồng) */
+.brand .powered { display: block; width: max-content; margin-top: 1px; font-size: 11px; font-style: normal; font-weight: 400; letter-spacing: .3px;
+  background: linear-gradient(90deg, var(--blue), var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .credit b { color: var(--accent); font-weight: 700; }
 
 dialog.sheet { border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--ink); padding: 0; width: min(560px, calc(100vw - 24px)); max-height: min(86vh, 760px); box-shadow: 0 28px 90px rgba(0, 0, 0, .35); }
@@ -419,6 +435,9 @@ dialog.sheet .sb { padding: 4px 20px 20px; overflow-y: auto; max-height: calc(86
   .pagebox .body img, .pagebox .body canvas.thumb { max-width: 160px; }
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer { font-size: 12px; gap: 10px; }
+  .footer .about, .footer .sep-about { display: none; }
+  .sidebar { max-height: calc(100dvh - 24px - var(--bd-footer-h) - var(--bd-promo-h, 0px)); top: calc(50% - (var(--bd-footer-h) + var(--bd-promo-h, 0px)) / 2); }
 }
 @media (max-width: 380px) {
   .wrap { padding-left: calc(70px + env(safe-area-inset-left)); }
@@ -582,7 +601,7 @@ dialog.sheet .sb { padding: 4px 20px 20px; overflow-y: auto; max-height: calc(86
 /* Thanh điều hướng viên thuốc */
 [data-skin="clay"] .dock {
   display: flex; gap: 4px; position: fixed; z-index: 130; left: 50%; transform: translateX(-50%);
-  bottom: calc(14px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); padding: 6px;
+  bottom: calc(10px + var(--bd-footer-h) + var(--bd-promo-h, 0px)); max-width: calc(100vw - 24px); padding: 6px;
   overflow-x: auto; scrollbar-width: none; border-radius: 999px;
   background: linear-gradient(160deg, var(--side-1), var(--side-2));
   box-shadow: 0 18px 36px -14px rgba(92, 62, 190, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
@@ -596,7 +615,7 @@ dialog.sheet .sb { padding: 4px 20px 20px; overflow-y: auto; max-height: calc(86
 @media (min-width: 761px) { [data-skin="clay"] .dock { display: none; } }
 @media (max-width: 760px) {
   /* Trên điện thoại kiểu Clay dùng thanh viên thuốc thay cho thanh icon bên trái */
-  [data-skin="clay"] .wrap { padding-left: max(12px, env(safe-area-inset-left)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  [data-skin="clay"] .wrap { padding-left: max(12px, env(safe-area-inset-left)); padding-bottom: calc(86px + var(--bd-footer-h) + var(--bd-promo-h, 0px)); }
   [data-skin="clay"] .sidebar, [data-skin="clay"] .nav-scrim { display: none !important; }
   [data-skin="clay"] .dock { left: 12px; right: 12px; transform: none; max-width: none; }
   .dock a { flex-direction: column; gap: 2px; padding: 7px 11px; font-size: 11px; border-radius: 22px; min-width: 62px; }
