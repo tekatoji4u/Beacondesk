@@ -26,7 +26,7 @@ export const TOOLS = [
   { id: 'print', label: 'In ấn PDF A4', short: 'In A4', icon: 'printer', tint: 'cyan', pill: 'Ảnh chụp · Word → PDF A4', title: 'Tạo PDF A4 sẵn sàng in', lead: 'Ảnh chụp tài liệu được nắn thẳng theo 4 góc, làm rõ chữ; Word/PDF được dàn lại khổ A4 với phông tiếng Việt.', desc: 'Nắn ảnh chụp, dàn trang A4', load: () => import('./tools/print.js') },
   { sep: true },
   { id: 'settings', label: 'Cài đặt & AI', short: 'Cài đặt', icon: 'settings', tint: 'pink', pill: 'Cài đặt', title: 'Cài đặt', lead: 'Gói ngoại tuyến, trợ lý AI tuỳ chọn, dữ liệu lưu trên máy.', load: () => import('./tools/settings.js') },
-  { id: 'about', label: 'Giới thiệu', short: 'Giới thiệu', icon: 'info', tint: 'slate', pill: 'Giới thiệu', title: 'Về BeaconDesk', lead: 'Cách hoạt động, quyền riêng tư và lưu ý khi sử dụng.', load: () => import('./tools/about.js') },
+  { id: 'about', hidden: true, label: 'Giới thiệu', short: 'Giới thiệu', icon: 'info', tint: 'slate', pill: 'Giới thiệu', title: 'Về BeaconDesk', lead: 'Cách hoạt động, quyền riêng tư và lưu ý khi sử dụng.', load: () => import('./tools/about.js') },
 ];
 
 const app = document.getElementById('app');
@@ -75,7 +75,7 @@ function shell() {
   const hero = h('section', { class: 'hero' }, h('div', { class: 'pill' }), h('h1'), h('p'));
 
   const toggle = h('button', { type: 'button', class: 'nav-toggle', 'aria-label': 'Thu gọn thanh chức năng', html: icon('chevronLeft') });
-  const navItems = TOOLS.map((t) => t.sep ? h('li', { class: 'nav-sep', role: 'separator' }) : h('li', null,
+  const navItems = TOOLS.filter((t) => !t.hidden).map((t) => t.sep ? h('li', { class: 'nav-sep', role: 'separator' }) : h('li', null,
     h('a', { class: 'nav-item', href: '#/' + t.id, 'data-id': t.id, 'data-tip': t.label },
       h('span', { class: 'ico', style: tintStyle(t.tint), html: icon(t.icon) }), h('span', { class: 'lbl' }, t.label))));
   // Khối chào hỏi đầu sidebar: chỉ hiện ở kiểu Clay.
@@ -92,12 +92,12 @@ function shell() {
   const ws = h('div', { class: 'workspace' }, sidebar, scrim, main);
   // Thanh điều hướng nổi dạng viên thuốc ở cuối màn hình: chỉ hiện ở kiểu Clay.
   const dock = h('nav', { class: 'dock', 'aria-label': 'Điều hướng nhanh' },
-    TOOLS.filter((t) => !t.sep).map((t) => h('a', { href: '#/' + t.id, 'data-id': t.id }, h('span', { html: icon(t.icon), style: 'display:contents' }), h('span', null, t.short || t.label))));
-  // Chân trang: © | Giới thiệu | Hotline (bố cục theo mẫu người dùng gửi), cố định ở đáy mọi màn hình.
+    TOOLS.filter((t) => !t.sep && !t.hidden).map((t) => h('a', { href: '#/' + t.id, 'data-id': t.id }, h('span', { html: icon(t.icon), style: 'display:contents' }), h('span', null, t.short || t.label))));
+  // Chân trang: © | Terms & Privacy (trang Giới thiệu) | Hotline (bố cục theo mẫu người dùng gửi), cố định ở đáy mọi màn hình.
   const footer = h('footer', { class: 'footer' },
     h('span', null, '© 2026 HD Software'), h('i', { class: 'sep', 'aria-hidden': 'true' }),
-    h('a', { class: 'about', href: '#/about' }, 'Giới thiệu & góp ý'), h('i', { class: 'sep sep-about', 'aria-hidden': 'true' }),
-    h('a', { class: 'hotline', href: 'tel:0907704429' }, h('span', { html: icon('phone'), style: 'display:contents' }), 'Hotline: ', h('b', null, '0907.704.429')));
+    h('a', { href: '#/about' }, 'Terms & Privacy'), h('i', { class: 'sep', 'aria-hidden': 'true' }),
+    h('a', { class: 'hotline', href: 'tel:0907704429' }, h('span', { html: icon('phone'), style: 'display:contents' }), h('span', { class: 'lbl' }, 'Hotline: '), h('b', null, '0907.704.429')));
 
   app.replaceChildren(h('div', { class: 'wrap' }, header, promoBar(), hero, ws, footer), dock);
 
