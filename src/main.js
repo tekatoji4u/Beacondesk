@@ -97,7 +97,7 @@ function shell() {
     h('span', null, `${APP} v${VERSION} · ${__SINGLE__ ? 'Bản một tệp (ngoại tuyến)' : 'Ứng dụng web cài được'} · Tài liệu được xử lý ngay trên thiết bị`),
     h('span', { class: 'footer-end' }, h('span', { class: 'credit' }, 'Powered by ', h('b', null, AUTHOR)), h('a', { href: '#/about' }, 'Giới thiệu & góp ý')));
 
-  app.replaceChildren(h('div', { class: 'wrap' }, header, promoBar(), hero, ws, footer), dock);
+  app.replaceChildren(h('div', { class: 'wrap' }, header, hero, ws, footer), promoBar(), dock);
 
   // --- thu gọn / mở rộng sidebar ---
   const isPhone = () => matchMedia('(max-width: 760px)').matches;
