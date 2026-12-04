@@ -99,7 +99,7 @@ function shell() {
     h('a', { href: '#/about' }, 'Terms & Privacy'), h('i', { class: 'sep', 'aria-hidden': 'true' }),
     h('a', { class: 'hotline', href: 'tel:0907704429' }, h('span', { html: icon('phone'), style: 'display:contents' }), h('span', { class: 'lbl' }, 'Hotline: '), h('b', null, '0907.704.429')));
 
-  app.replaceChildren(h('div', { class: 'wrap' }, header, promoBar(), hero, ws, footer), dock);
+  app.replaceChildren(h('div', { class: 'wrap' }, header, hero, ws, footer), promoBar(), dock);
 
   // --- thu gọn / mở rộng sidebar ---
   const isPhone = () => matchMedia('(max-width: 760px)').matches;
