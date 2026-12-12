@@ -6,6 +6,7 @@ import { setupPwa } from './core/pwa.js';
 import { feedVisible } from './core/handoff.js';
 import { setupSourceGuard } from './core/guard.js';
 import { promoBar } from './core/promo.js';
+import { bizflowFooter } from './core/bizflow-footer.js';
 import LOGO from '../public/icons/icon.svg?url';
 
 export const APP = 'BeaconDesk';
@@ -93,11 +94,8 @@ function shell() {
   // Thanh điều hướng nổi dạng viên thuốc ở cuối màn hình: chỉ hiện ở kiểu Clay.
   const dock = h('nav', { class: 'dock', 'aria-label': 'Điều hướng nhanh' },
     TOOLS.filter((t) => !t.sep && !t.hidden).map((t) => h('a', { href: '#/' + t.id, 'data-id': t.id }, h('span', { html: icon(t.icon), style: 'display:contents' }), h('span', null, t.short || t.label))));
-  // Chân trang: © | Terms & Privacy (trang Giới thiệu) | Hotline (bố cục theo mẫu người dùng gửi), cố định ở đáy mọi màn hình.
-  const footer = h('footer', { class: 'footer' },
-    h('span', null, '© 2026 HD Software'), h('i', { class: 'sep', 'aria-hidden': 'true' }),
-    h('a', { href: '#/about' }, 'Terms & Privacy'), h('i', { class: 'sep', 'aria-hidden': 'true' }),
-    h('a', { class: 'hotline', href: 'tel:0907704429' }, h('span', { html: icon('phone'), style: 'display:contents' }), h('span', { class: 'lbl' }, 'Hotline: '), h('b', null, '0907.704.429')));
+  // Footer nhận diện chung HD BizFlow; giữ trang Giới thiệu hiện có.
+  const footer = bizflowFooter(APP, AUTHOR);
 
   app.replaceChildren(h('div', { class: 'wrap' }, header, hero, ws, footer), promoBar(), dock);
 
