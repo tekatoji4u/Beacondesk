@@ -33,6 +33,10 @@ export const TOOLS = [
 const app = document.getElementById('app');
 const views = new Map(); // giữ lại trạng thái từng công cụ khi chuyển qua lại
 
+function hdPeriod(now=Date.now()){return now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';}
+function hdChoice(){try{const v=JSON.parse(localStorage.getItem('bd.season.choice')||'null');if(v&&v.period===hdPeriod())return v.value}catch{}return 'auto'}
+function hdSave(v){try{if(v==='auto')localStorage.removeItem('bd.season.choice');else localStorage.setItem('bd.season.choice',JSON.stringify({period:hdPeriod(),value:v}))}catch{}}
+function hdActive(){const v=hdChoice();return v==='auto'?hdPeriod():v}
 const theme = {
   get: () => document.documentElement.dataset.theme || 'light',
   set(t) {
@@ -43,7 +47,7 @@ const theme = {
 };
 const paintBar = () => {
   const current = document.documentElement.dataset.skin;
-  const colors = current === 'soft' ? ['#e0e3ed', '#242a39'] : current === 'clay' ? ['#8b6fe6', '#1a1430'] : ['#005993', '#0b1726'];
+  const colors = current === 'noel' ? ['#176048','#10251c'] : current === 'tet' ? ['#a72c3c','#30161a'] : current === 'soft' ? ['#e0e3ed', '#242a39'] : current === 'clay' ? ['#8b6fe6', '#1a1430'] : ['#005993', '#0b1726'];
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', colors[theme.get() === 'dark' ? 1 : 0]);
 };
 theme.set(theme.get());
@@ -52,11 +56,12 @@ theme.set(theme.get());
 const skin = {
   get: () => document.documentElement.dataset.skin || 'nova',
   set(s, onApplied) {
-    if (!['nova', 'clay', 'soft'].includes(s)) return;
+    if (!['nova','clay','soft','noel','tet','auto'].includes(s)) return;
+    if(onApplied)hdSave(s);if(s==='auto')s=hdPeriod();
     const apply = () => {
       if (s === 'nova') delete document.documentElement.dataset.skin;
       else document.documentElement.dataset.skin = s;
-      try { localStorage.setItem('bd-skin', s); } catch { /* bỏ qua */ }
+      if(onApplied)try { localStorage.setItem('bd-skin', s); } catch { /* bỏ qua */ }
       paintBar();
       onApplied?.();
     };
@@ -77,13 +82,14 @@ function shell() {
     ['nova', 'Nova', 'Giao diện gốc'],
     ['clay', 'Clay', 'Màu tím, thẻ nổi'],
     ['soft', 'Soft UI', 'Neumorphism · đổ bóng mềm'],
+    ['noel','Noel','Giáng sinh an lành'],['tet','Tết 2027','Xuân Đinh Mùi'],['auto','Tự động theo lịch','Noel → Tết 2027'],
   ];
   const skinBtn = h('button', { type: 'button', class: 'icon-btn skin-btn', 'aria-expanded': 'false', 'aria-controls': 'bd-skin-picker' },
     h('span', { html: icon('palette'), style: 'display:contents' }));
   const skinItems = skinOptions.map(([value, name, description]) =>
     h('button', { type: 'button', class: 'skin-option', 'data-value': value, 'aria-pressed': 'false', onclick: () => {
       closePicker(true);
-      if (skin.get() !== value) skin.set(value, syncSkinPicker);
+      skin.set(value, syncSkinPicker);
     } },
     h('span', { class: 'skin-swatch ' + value, 'aria-hidden': 'true' }),
     h('span', { class: 'skin-option-text' }, h('b', null, name), h('small', null, description)),
@@ -95,7 +101,7 @@ function shell() {
     const label = skinOptions.find(([value]) => value === current)?.[1] || 'Nova';
     skinBtn.title = 'Chọn kiểu giao diện – ' + label;
     skinBtn.setAttribute('aria-label', 'Chọn kiểu giao diện, hiện tại: ' + label);
-    skinItems.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.value === current)));
+    skinItems.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.value === (hdChoice()==='auto'?'auto':current))));
   };
   const closePicker = (restoreFocus = false) => {
     skinPicker.hidden = true;
@@ -118,7 +124,9 @@ function shell() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !skinPicker.hidden) { e.preventDefault(); closePicker(true); }
   });
-  syncSkinPicker();
+  skin.set(hdActive());syncSkinPicker();
+  let period=hdPeriod();const check=()=>{if(period!==hdPeriod()){period=hdPeriod();skin.set(hdActive());syncSkinPicker();}};
+  setInterval(check,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   const header = h('header', { class: 'header' },
     h('a', { class: 'brand', href: '#/home' }, logo, h('div', null, h('strong', null, 'Beacon', h('span', null, 'Desk')), h('small', null, `Bộ công cụ văn phòng · v${VERSION}`), h('em', { class: 'powered' }, 'Powered by ' + AUTHOR))),
     h('div', { class: 'header-actions' }, installBtn, net, skinBtn, themeBtn, skinPicker));
