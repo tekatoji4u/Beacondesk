@@ -66,7 +66,7 @@ const skin = {
       onApplied?.();
     };
     // Chuyển mượt bằng View Transitions khi trình duyệt hỗ trợ; nếu không thì đổi ngay.
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+    if (onApplied && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
     else apply();
   },
 };
