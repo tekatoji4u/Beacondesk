@@ -25,8 +25,11 @@
         if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
       } catch (e) { document.documentElement.dataset.theme = 'light'; }
-      // Kiểu giao diện (nút chuyển đổi trên đầu trang): 'nova' (mặc định) hoặc 'clay'.
-      try { if (localStorage.getItem('bd-skin') === 'clay') document.documentElement.dataset.skin = 'clay'; } catch (e) {}
+      // Khôi phục kiểu giao diện trước khi vẽ: Nova (mặc định), Clay hoặc Soft UI.
+      try {
+        var s = localStorage.getItem('bd-skin');
+        if (s === 'clay' || s === 'soft') document.documentElement.dataset.skin = s;
+      } catch (e) {}
     })();
   </script>
 </head>

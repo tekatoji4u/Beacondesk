@@ -647,3 +647,96 @@ dialog.sheet .sb { padding: 4px 20px 20px; overflow-y: auto; max-height: calc(86
   .idc { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
   .idc-side { position: sticky; top: 12px; }
 }
+
+/* Bộ chọn phong cách tích hợp vào nút bảng màu hiện có, dùng cho cả ba kiểu. */
+@media screen {
+  .header-actions { position: relative; }
+  .skin-picker {
+    position: absolute; top: calc(100% + 10px); right: 0; z-index: 350;
+    width: min(246px, calc(100vw - 28px)); padding: 8px; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    box-shadow: 0 14px 36px -10px rgba(0,0,0,.35);
+  }
+  .skin-picker-title { padding: 5px 9px 7px; font-weight: 700; font-size: 12px; color: var(--muted); }
+  .skin-option { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--ink); text-align: left; }
+  .skin-option:hover { background: var(--card-2); }
+  .skin-option[aria-pressed="true"] { border-color: var(--blue); background: var(--card-2); }
+  .skin-option-text { flex: 1; min-width: 0; }
+  .skin-option-text b, .skin-option-text small { display: block; }
+  .skin-option-text b { font-size: 13px; }
+  .skin-option-text small { font-size: 11px; line-height: 1.4; color: var(--muted); }
+  .skin-swatch { flex: none; width: 32px; height: 32px; border-radius: 9px; border: 1px solid #aab4c5; }
+  .skin-swatch.nova { background: linear-gradient(135deg,#005993 48%,#f0f5fb 48%); }
+  .skin-swatch.clay { background: linear-gradient(135deg,#8b6fe6 48%,#f4efff 48%); }
+  .skin-swatch.soft { background: #e0e3ed; box-shadow: inset 3px 3px 6px #b8becc,inset -3px -3px 6px #f6f8ff; }
+  .skin-check { visibility: hidden; color: var(--blue); font-weight: 800; }
+  .skin-option[aria-pressed="true"] .skin-check { visibility: visible; }
+  .skin-btn[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+  @media (max-width: 520px) {
+    .header { flex-wrap: wrap; }
+    .header-actions { margin-left: auto; flex-wrap: wrap; }
+  }
+
+  /* Soft UI — chuyển thể palette và shadow từ HD-QRNova V4.8.
+     Chỉ style UI; không đổi ảnh, canvas, trang A4, màu xuất file hoặc nghiệp vụ. */
+  :root[data-skin="soft"] {
+    --bg: #e0e3ed; --card: #e0e3ed; --card-2: #e0e3ed;
+    --ink: #242b3d; --muted: #535d73; --line: #b7bfce;
+    --blue: #5144d8; --blue-2: #5144d8; --focus: #5144d8;
+    --soft-high: #f6f8ff; --soft-low: #b8becc; --soft-edge: #f1f3fa;
+    --soft-primary: #5144d8;
+    --soft-up: 7px 7px 15px var(--soft-low), -7px -7px 15px var(--soft-high);
+    --soft-small: 3px 3px 7px var(--soft-low), -3px -3px 7px var(--soft-high);
+    --soft-in: inset 3px 3px 7px var(--soft-low), inset -3px -3px 7px var(--soft-high);
+    --g-bg: var(--card); --g-line: var(--soft-edge); --g-edge: var(--line);
+    --g-shadow: var(--soft-up); --g-hi: inset 0 1px 0 var(--soft-edge);
+    --g-hover: var(--card); --g-active: var(--card); --g-active-shadow: var(--soft-in);
+    --shadow-card: var(--soft-up); --radius: 22px;
+  }
+  :root[data-skin="soft"][data-theme="dark"] {
+    --bg: #242a39; --card: #242a39; --card-2: #242a39;
+    --ink: #f1f3ff; --muted: #b9c2d7; --line: #5c667b;
+    --blue: #b4a9ff; --blue-2: #b4a9ff; --red: #ff8da7; --focus: #b4a9ff;
+    --soft-high: #303848; --soft-low: #171b26; --soft-edge: #394355;
+  }
+  [data-skin="soft"] .hero {
+    background: var(--card); color: var(--ink); border: 1px solid var(--soft-edge);
+    box-shadow: var(--soft-up); border-radius: 24px;
+  }
+  [data-skin="soft"] .hero::after { display: none; }
+  [data-skin="soft"] .hero p { color: var(--muted); }
+  [data-skin="soft"] .hero .pill { color: var(--blue); }
+  [data-skin="soft"] :is(.card,.home-card,dialog.sheet,.skin-picker) {
+    background: var(--card); border: 1px solid var(--soft-edge); box-shadow: var(--soft-up); border-radius: 22px;
+  }
+  [data-skin="soft"] .home-card:hover { border-color: var(--blue); box-shadow: var(--soft-up); }
+  [data-skin="soft"] .sidebar { background: var(--card); box-shadow: var(--soft-up); outline-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-skin="soft"] :is(.btn,.icon-btn,.nav-toggle,.net-badge,.tool-tile,.page .tools button) {
+    background: var(--card); color: var(--ink); border: 1px solid var(--soft-edge); box-shadow: var(--soft-small); border-radius: 12px;
+  }
+  [data-skin="soft"] :is(.btn,.icon-btn,.nav-toggle,.tool-tile,.page .tools button):not(:disabled):active { box-shadow: var(--soft-in); }
+  [data-skin="soft"] :is(.btn-primary,.seg button[aria-pressed="true"]) { background: var(--soft-primary); color: #fff; border-color: var(--soft-primary); box-shadow: var(--soft-small); }
+  [data-skin="soft"] .btn-red { background: var(--card); color: var(--red); border-color: var(--red); }
+  [data-skin="soft"] .nav-item:hover { box-shadow: var(--soft-small); }
+  [data-skin="soft"] .nav-item[aria-current="page"] { color: var(--blue); border-color: var(--blue); box-shadow: var(--soft-in); }
+  [data-skin="soft"] :is(.home-card,.sidebar,.tool-tile) .ico {
+    background: var(--card); color: var(--blue); box-shadow: var(--soft-small); border: 1px solid var(--soft-edge);
+  }
+  [data-skin="soft"] .nav-collapsed .nav-item[aria-current="page"] .ico { box-shadow: var(--soft-in); outline: 2px solid var(--blue); }
+  [data-skin="soft"] .nav-tip { background: var(--card); box-shadow: var(--soft-up); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-skin="soft"] :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=file]), select, textarea):not(.paper *) {
+    background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--soft-in); border-radius: 12px;
+  }
+  [data-skin="soft"] :is(input,textarea)::placeholder { color: var(--muted); opacity: 1; }
+  [data-skin="soft"] :is(button,input,textarea,select,summary,a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  [data-skin="soft"] .nav-item:focus-visible { outline-offset: -2px; }
+  [data-skin="soft"] :is(.seg,.drop,.pages,.pagebox,.idc-result,.idc-a4-wrap) { box-shadow: var(--soft-in); }
+  [data-skin="soft"] .theme-switch { background: var(--card); border-color: var(--line); box-shadow: var(--soft-in); }
+  [data-skin="soft"][data-theme="dark"] .theme-switch { background: var(--soft-primary); }
+  [data-skin="soft"] .theme-switch .knob { box-shadow: var(--soft-small); }
+  [data-skin="soft"] .skin-btn[aria-expanded="true"], [data-skin="soft"] .skin-option[aria-pressed="true"] { color: var(--blue); border-color: var(--blue); box-shadow: var(--soft-in); }
+  [data-skin="soft"] .tool-tile[aria-pressed="true"] { border-color: var(--blue); box-shadow: var(--soft-in); }
+  [data-skin="soft"] .footer a { color: var(--blue); }
+  [data-skin="soft"] .footer a b { color: var(--ink); }
+  [data-skin="soft"] .page.sel::after { background: var(--soft-primary); }
+}
